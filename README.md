@@ -19,6 +19,12 @@ Here, **CI-verified** means these public engineering boundaries are exercised by
 - `--debug` enables diagnostic traceback output;
 - JSON audit events are emitted as strict-flat objects with scalar values when log level is `INFO`.
 
+## Offline handoff replay
+
+Run `python3 examples/verify_handoff.py` from the checkout, or download [the standalone script](examples/verify_handoff.py) and run `python3 verify_handoff.py` (Python 3.9+, standard library only). It writes disposable files in a temporary directory. Eight synthetic cases hold the report constant and vary the file or host state. Expect `8/8 synthetic checks passed` and one COMPLETE in the action column. A mismatch exits nonzero.
+
+This example is separate from the package API and benchmark. The host supplies trusted state. The example cannot establish who wrote a file, enforce permissions or restart a worker.
+
 ## 5-minute end-to-end example
 
 This example uses the files already included in the repository. It shows one complete path from structured input to an inspectable decision.
